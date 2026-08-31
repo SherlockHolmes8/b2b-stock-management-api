@@ -1,0 +1,6 @@
+@B2BManager.API_HostAddress = http://localhost:5265
+
+GET {{B2BManager.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

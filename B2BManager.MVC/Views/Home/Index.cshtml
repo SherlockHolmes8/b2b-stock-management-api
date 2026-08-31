@@ -1,0 +1,167 @@
+﻿@model B2BManager.MVC.Models.OrderViewModel
+@{
+    ViewData["Title"] = "B2B Yönetim Paneli";
+}
+
+<!-- Harici Kütüphaneler: İkonlar ve Şık Bildirimler İçin -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+    /* Arka plan için modern bir geçiş (Gradient) */
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+    }
+
+    /* Kart tasarımı: Cam efekti (Glassmorphism) ve gölge */
+    .order-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+        .order-card:hover {
+            transform: translateY(-5px);
+        }
+
+    /* Kart başlığı tasarımı */
+    .card-header-custom {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px 20px;
+        border-bottom: none;
+    }
+
+    /* Buton tasarımı: Gradient ve hover efektleri */
+    .btn-custom {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        border: none;
+        color: white;
+        font-weight: bold;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-custom:hover {
+            background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%);
+            box-shadow: 0 5px 15px rgba(56, 239, 125, 0.4);
+            transform: scale(1.03);
+        }
+
+    /* İkonları input içine yerleştirme ayarları */
+    .form-floating > label {
+        padding-left: 3rem;
+    }
+
+    .input-icon {
+        position: absolute;
+        top: 50%;
+        left: 20px;
+        transform: translateY(-50%);
+        color: #6c757d;
+        z-index: 10;
+        font-size: 1.2rem;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-7 col-lg-5">
+
+            <div class="card order-card">
+                <div class="card-header-custom text-center">
+                    <i class="fa-solid fa-bolt fa-3x mb-3 text-warning"></i>
+                    <h3 class="mb-0 fw-bold">Hızlı Sipariş Yönetimi</h3>
+                    <p class="mb-0 text-white-50 mt-1">Belsoft B2B Entegrasyon Modülü</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="CreateOrder" method="post">
+
+                        <!-- Şirket ID (Yüzen Etiket ve İkon) -->
+                        <div class="form-floating mb-4 position-relative">
+                            <i class="fa-solid fa-building input-icon"></i>
+                            <input asp-for="CompanyId" class="form-control ps-5 rounded-pill border-0 bg-light" placeholder="Şirket ID" />
+                            <label asp-for="CompanyId">Şirket Kimliği (ID)</label>
+                        </div>
+
+                        <!-- Ürün ID -->
+                        <div class="form-floating mb-4 position-relative">
+                            <i class="fa-solid fa-box-open input-icon"></i>
+                            <input asp-for="ProductId" class="form-control ps-5 rounded-pill border-0 bg-light" placeholder="Ürün ID" />
+                            <label asp-for="ProductId">Ürün Kimliği (ID)</label>
+                        </div>
+
+                        <!-- Miktar -->
+                        <div class="form-floating mb-5 position-relative">
+                            <i class="fa-solid fa-cubes-stacked input-icon"></i>
+                            <input asp-for="Quantity" class="form-control ps-5 rounded-pill border-0 bg-light" placeholder="Sipariş Adedi" />
+                            <label asp-for="Quantity">Sipariş Edilecek Adet</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-custom w-100 py-3 rounded-pill shadow-sm">
+                            <i class="fa-solid fa-check-circle me-2"></i>SİPARİŞİ ONAYLA
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- SweetAlert2 Animasyonlu Bildirim Tetikleyicisi -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var msg = '@Html.Raw(TempData["SuccessMessage"])';
+        var crashMsg = '@Html.Raw(TempData["ErrorMessage"])';
+
+        if (msg && msg !== '') {
+            var msgLower = msg.toLowerCase();
+
+            // Varsayılan: Başarılı
+            var iconType = 'success';
+            var titleText = 'Harika!';
+            var btnColor = '#38ef7d';
+
+            // Eğer içinde 'hata' geçiyorsa (Şirket/Ürün bulunamama)
+            if (msgLower.includes('hata')) {
+                iconType = 'error';
+                titleText = 'İşlem Başarısız!';
+                btnColor = '#e74c3c';
+            }
+            // Eğer içinde 'yetersiz' geçiyorsa (Stok sorunu)
+            else if (msgLower.includes('yetersiz')) {
+                iconType = 'warning';
+                titleText = 'Dikkat!';
+                btnColor = '#f39c12';
+            }
+
+            Swal.fire({
+                icon: iconType,
+                title: titleText,
+                text: msg,
+                confirmButtonText: 'Tamam',
+                confirmButtonColor: btnColor,
+                background: '#ffffff',
+                backdrop: `rgba(0,0,0,0.5)`,
+                showClass: { popup: 'animate__animated animate__fadeInDown' },
+                hideClass: { popup: 'animate__animated animate__fadeOutUp' }
+            });
+        }
+
+        if (crashMsg && crashMsg !== '') {
+            Swal.fire({
+                icon: 'error',
+                title: 'Bağlantı Hatası!',
+                text: crashMsg,
+                confirmButtonColor: '#d33'
+            });
+        }
+    });
+</script>

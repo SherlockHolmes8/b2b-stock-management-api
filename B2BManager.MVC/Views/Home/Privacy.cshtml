@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Gizlilik Politikası";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+    }
+
+    .privacy-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+    }
+
+    .icon-wrapper {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<!-- İkonlar için FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card privacy-card p-4 p-md-5">
+
+                <div class="text-center mb-5">
+                    <div class="icon-wrapper mx-auto">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h2 class="fw-bold">B2B Sistem Gizlilik ve Veri Güvenliği</h2>
+                    <p class="text-muted">Son Güncelleme: @DateTime.Now.ToString("dd MMMM yyyy")</p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary border-bottom pb-2"><i class="fa-solid fa-server me-2"></i>1. Veri Toplama ve İşleme</h5>
+                    <p class="text-secondary lh-lg">
+                        Belsoft B2B Sipariş ve Stok Yönetim Sistemi, bayi ağımızdaki işlemleri optimize etmek amacıyla tasarlanmıştır. Bu sistem üzerinden iletilen şirket kimlik numaraları (CompanyId) ve sipariş miktarları (Quantity), anlık stok güncellemeleri ve uçtan uca (Full-Stack) sipariş takibi için veritabanımızda <strong>Entity Framework Core</strong> altyapısı ile güvenle şifrelenerek saklanmaktadır.
+                    </p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary border-bottom pb-2"><i class="fa-solid fa-lock me-2"></i>2. Güvenlik Standartları</h5>
+                    <p class="text-secondary lh-lg">
+                        Sistemimiz, N-Katmanlı mimari (N-Tier Architecture) prensipleriyle geliştirilmiş olup, dış dünyadan gelen istekler doğrudan veritabanına erişemez. Tüm istekler, iş kurallarımızın (Business Logic) denetiminden geçerek <strong>RESTful Web API</strong> katmanı üzerinden kontrollü bir şekilde işlenir. İstekleriniz asenkron (async/await) yapılarla performans kaybı yaşanmadan yönetilir.
+                    </p>
+                </div>
+
+                <div class="mb-4">
+                    <h5 class="fw-bold text-primary border-bottom pb-2"><i class="fa-solid fa-handshake-angle me-2"></i>3. Şeffaflık Beyanı</h5>
+                    <p class="text-secondary lh-lg">
+                        Bu platform, demo ve yetkinlik sunumu amacıyla oluşturulmuş bir test ortamıdır. Girilen test verileri tamamen kurgusaldır. Kurumsal iletişim ve teknik detaylar için geliştirici (Johan) ile iletişime geçebilirsiniz.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
